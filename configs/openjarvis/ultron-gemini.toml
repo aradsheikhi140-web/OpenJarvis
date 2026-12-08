@@ -1,0 +1,12 @@
+# ULTRON AI — Google Gemini cloud configuration
+# Copy this file to ~/.openjarvis/config.toml or merge the sections into
+# your existing config. Never commit API keys.
+
+[engine]
+default = "cloud"
+
+[intelligence]
+default_model = "gemini-2.5-flash"
+provider = "google"
+temperature = 0.6
+max_tokens = 2048
