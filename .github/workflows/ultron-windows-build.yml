@@ -1,0 +1,55 @@
+name: Build ULTRON Desktop for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - ultron/phase-2-persona
+    paths:
+      - "frontend/**"
+      - "src/openjarvis/**"
+      - "pyproject.toml"
+      - ".github/workflows/ultron-windows-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.22.0"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Install WebView2
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build Windows desktop installers
+        working-directory: frontend
+        run: npm run tauri -- build --target x86_64-pc-windows-msvc
+
+      - name: Upload installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: ULTRON-Windows-x64
+          path: |
+            frontend/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
+            frontend/src-tauri/target/x86_64-pc-windows-msvc/release/bundle/msi/*.msi
+          if-no-files-found: error
+          retention-days: 14
