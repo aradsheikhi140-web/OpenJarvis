@@ -754,3 +754,46 @@
   background: var(--color-accent);
   text-decoration: none;
 }
+
+
+/* ULTRON identity layer */
+:root {
+  --color-bg: #08090c;
+  --color-bg-secondary: #101216;
+  --color-bg-tertiary: #191c22;
+  --color-surface: #101216;
+  --color-sidebar: rgba(8, 10, 14, .94);
+  --color-border: rgba(235, 55, 62, .17);
+  --color-border-subtle: rgba(255,255,255,.045);
+  --color-text: #f0eeee;
+  --color-text-secondary: #99979b;
+  --color-text-tertiary: #65636a;
+  --color-accent: #e33b43;
+  --color-accent-hover: #ff5960;
+  --color-accent-subtle: rgba(227,59,67,.10);
+  --color-accent-glow: rgba(227,59,67,.32);
+  --color-user-bubble: rgba(227,59,67,.13);
+  --color-user-bubble-text: #fff1f1;
+  --color-input-bg: #0c0e12;
+  --color-input-border: rgba(227,59,67,.24);
+  color-scheme: dark;
+}
+html, body, #root { background: #08090c; }
+.ultron-welcome { display:flex; flex-direction:column; align-items:center; text-align:center; padding:24px 18px 34px; }
+.ultron-orb { position:relative; width:176px; height:176px; display:grid; place-items:center; margin-bottom:30px; }
+.ultron-orb-core { width:68px; height:68px; border-radius:50%; background:radial-gradient(circle at 38% 34%,#fff0f0 0%,#ff7b7f 9%,#e52e38 28%,#7d1019 58%,#16080c 76%); box-shadow:0 0 22px #e33b4388,0 0 58px #e33b4355,0 0 105px #e33b4322,inset 0 0 15px #fff5; animation:ultron-pulse 3.2s ease-in-out infinite; z-index:2; }
+.ultron-orb-ring { position:absolute; border:1px solid rgba(238,65,73,.55); border-radius:50%; box-shadow:0 0 18px rgba(227,59,67,.12), inset 0 0 18px rgba(227,59,67,.08); }
+.ultron-ring-one { inset:12px; border-left-color:transparent; border-right-color:rgba(255,105,110,.8); animation:ultron-spin 14s linear infinite; }
+.ultron-ring-two { inset:0; border-top-color:transparent; border-bottom-color:rgba(255,105,110,.8); animation:ultron-spin 20s linear infinite reverse; }
+.ultron-orb-crosshair { position:absolute; inset:27px; border:1px dashed rgba(255,100,106,.22); border-radius:50%; }
+.ultron-kicker { font:600 10px/1.5 'IBM Plex Mono',monospace; letter-spacing:.23em; color:#8d8588; }
+.ultron-kicker span { color:#f15a61; }
+.ultron-heading { margin-top:13px; font:600 clamp(25px,3vw,34px)/1.1 'Chakra Petch',system-ui,sans-serif; letter-spacing:.17em; color:#f4eeee; }
+.ultron-heading span { color:#e94b52; text-shadow:0 0 24px #e33b4355; }
+.ultron-subtitle { margin-top:12px; font-size:13px; color:#a5a0a3; letter-spacing:.025em; }
+.ultron-status { margin-top:25px; padding:8px 13px; border:1px solid rgba(227,59,67,.19); border-radius:3px; background:rgba(227,59,67,.045); color:#8e8588; font:9px 'IBM Plex Mono',monospace; letter-spacing:.12em; }
+.ultron-status i { display:inline-block; width:6px; height:6px; margin-right:8px; border-radius:50%; background:#ef4c54; box-shadow:0 0 9px #ef4c54; }
+.ultron-status b { color:#51494c; padding:0 5px; }
+@keyframes ultron-spin { to { transform:rotate(360deg); } }
+@keyframes ultron-pulse { 0%,100% { transform:scale(.96); filter:brightness(.92); } 50% { transform:scale(1.05); filter:brightness(1.18); } }
+@media (prefers-reduced-motion: reduce) { .ultron-orb-core,.ultron-orb-ring { animation:none; } }
