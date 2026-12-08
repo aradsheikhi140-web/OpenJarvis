@@ -182,18 +182,18 @@ export function ChatArea() {
       >
         {isEmpty ? (
           <div className="flex flex-col items-center justify-center h-full px-4">
-            <div
-              className="w-12 h-12 rounded-2xl flex items-center justify-center mb-4"
-              style={{ background: 'var(--color-accent-subtle)', color: 'var(--color-accent)' }}
-            >
-              <Sparkles size={24} />
+            <div className="ultron-welcome">
+              <div className="ultron-orb" aria-hidden="true">
+                <div className="ultron-orb-core" />
+                <div className="ultron-orb-ring ultron-ring-one" />
+                <div className="ultron-orb-ring ultron-ring-two" />
+                <div className="ultron-orb-crosshair" />
+              </div>
+              <div className="ultron-kicker">PRIVATE INTELLIGENCE SYSTEM <span>• ONLINE</span></div>
+              <h2 className="ultron-heading">I AM <span>ULTRON</span></h2>
+              <p className="ultron-subtitle">Your personal intelligence. Ready when you are.</p>
+              <div className="ultron-status"><i /> SYSTEMS NOMINAL <b> / </b> OPENROUTER LINK READY</div>
             </div>
-            <h2 className="text-xl font-semibold mb-2" style={{ color: 'var(--color-text)' }}>
-              {getGreeting()}
-            </h2>
-            <p className="text-sm text-center max-w-sm mb-6" style={{ color: 'var(--color-text-secondary)' }}>
-              Ask anything. Your AI runs locally — private, fast, and always available.
-            </p>
 
             {/* Quick action hints */}
             <div className="flex gap-3">
